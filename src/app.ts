@@ -5,16 +5,17 @@ import cors from "cors";
 import authRoutes
    from "./routes/auth.routes";
 
-import testRoutes
-   from "./routes/test.routes";
-
 import taskRoutes
    from "./routes/task.routes";
 
 import habitRoutes
    from "./routes/habit.routes";
 
+import syncRoutes
+from "./routes/sync.routes";
 
+import userRoutes
+from "./routes/user.routes";
 
 const app = express();
 
@@ -27,10 +28,6 @@ app.use(
    authRoutes
 );
 
-app.use(
-   "/api/test",
-   testRoutes
-);
 
 app.use(
    "/api/tasks",
@@ -40,6 +37,16 @@ app.use(
 app.use(
    "/api/habits",
    habitRoutes
+);
+
+app.use(
+   "/api/sync",
+   syncRoutes
+);
+
+app.use(
+   "/api/users",
+   userRoutes
 );
 
 export default app;

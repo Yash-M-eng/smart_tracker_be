@@ -16,6 +16,8 @@ export interface IUser extends Document {
    emailVerificationToken?: string;
 
    emailVerificationExpires?: Date;
+
+   createdAt: Date;
 }
 
 const userSchema = new Schema<IUser>(

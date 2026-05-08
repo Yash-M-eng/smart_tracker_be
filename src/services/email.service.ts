@@ -10,27 +10,50 @@ export const sendVerificationEmail =
       token: string
    ) => {
 
-      const verificationUrl =
-         `${env.API_BASE_URL}/api/auth/verify-email/${token}`;
+      try {
 
-      await transporter.sendMail({
+         const verificationUrl =
+            `${env.API_BASE_URL}/api/auth/verify-email/${token}`;
 
-         from: env.MAIL_FROM,
+         console.log(
+            "Sending verification email to:",
+            email
+         );
 
-         to: email,
+         const info =
+            await transporter.sendMail({
 
-         subject: "Verify Your Email",
+               from: env.MAIL_FROM,
 
-         html: `
-            <h2>Smart Tracker</h2>
+               to: email,
 
-            <p>
-               Please click below to verify your email.
-            </p>
+               subject: "Verify Your Email",
 
-            <a href="${verificationUrl}">
-               Verify Email
-            </a>
-         `
-      });
+               html: `
+                  <h2>Smart Tracker</h2>
+
+                  <p>
+                     Please click below to verify your email.
+                  </p>
+
+                  <a href="${verificationUrl}">
+                     Verify Email
+                  </a>
+               `
+            });
+
+         console.log(
+            "MAIL SENT:",
+            info.messageId
+         );
+
+      } catch (error) {
+
+         console.log(
+            "EMAIL ERROR:",
+            error
+         );
+
+         throw error;
+      }
    };
